@@ -1,0 +1,8 @@
+.venv-smoke/
+.smoke-metrics.env
+.installed-docling-ocrmypdf-vps
+__pycache__/
+*.pyc
+fixtures/*.pdf
+fixtures/*.png
+fixtures/docling-out/

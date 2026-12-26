@@ -1,0 +1,63 @@
+# BA-04 — changedetection.io grant portal watchdog (Tier-0 ship, alerts muted).
+# Bind locally only; cap CPU/RAM; persist under /mnt/data/changedetection/datastore.
+#
+# Default profile: HTTP requests only (no Playwright container).
+# Optional JS renders: docker compose --profile playwright up -d
+
+name: cth-ba04-changedetection
+
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io
+    container_name: cth-changedetection
+    hostname: changedetection
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CHANGEDETECTION_HOST_PORT:-5005}:5000"
+    volumes:
+      - ${CHANGEDETECTION_DATASTORE_HOST_PATH:-/mnt/data/changedetection/datastore}:/datastore
+    environment:
+      # Application
+      PORT: "5000"
+      BASE_URL: ${CHANGEDETECTION_BASE_URL:-http://127.0.0.1:5005}
+      LOGGER_LEVEL: ${CHANGEDETECTION_LOG_LEVEL:-INFO}
+      # Keep checks lightweight — Playwright only when profile enabled below
+      PLAYWRIGHT_DRIVER_URL: ${PLAYWRIGHT_DRIVER_URL:-}
+      # Security / proxy hints (no secrets in git — set in .env on VPS)
+      USE_X_SETTINGS: ${USE_X_SETTINGS:-0}
+      HIDE_REFERER: ${HIDE_REFERER:-true}
+      # ZERO outbound notifications at deploy time (HITL enables later in UI)
+      # Do not set notification URLs or Apprise targets here.
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - changedetection_internal
+
+  # Optional — only start with: docker compose --profile playwright up -d
+  browser-sockpuppet-chrome:
+    profiles: ["playwright"]
+    image: dgtlmoon/sockpuppetbrowser:latest
+    container_name: cth-changedetection-browser
+    hostname: browser-sockpuppet-chrome
+    restart: unless-stopped
+    shm_size: "256mb"
+    mem_limit: 1024m
+    cpus: 0.5
+    environment:
+      SCREEN_WIDTH: 1920
+      SCREEN_HEIGHT: 1024
+      SCREEN_DEPTH: 16
+      MAX_CONCURRENT_CHROME_PROCESSES: 1
+    networks:
+      - changedetection_internal
+
+networks:
+  changedetection_internal:
+    driver: bridge

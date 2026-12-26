@@ -1,0 +1,36 @@
+# Snippet for /etc/caddy/Caddyfile on opencode-vps
+# Import or paste inside the global Caddy config. Do not reload until Gideon HITL (see runbook).
+
+sign.cleantechhub.net {
+	encode gzip zstd
+
+	request_body {
+		max_size 25MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Liveness probe (mirrors Docker healthcheck and smoke tests).
+	handle /up {
+		reverse_proxy 127.0.0.1:3095
+	}
+
+	reverse_proxy 127.0.0.1:3095 {
+		health_uri /up
+		health_interval 30s
+		health_timeout 5s
+
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-Host {host}
+	}
+}

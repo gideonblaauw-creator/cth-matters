@@ -1,0 +1,10 @@
+# Merge when enabling JS-rendered portals (EU FT, optional In-Tend):
+#   docker compose -f docker-compose.yml -f docker-compose.playwright.yml --profile playwright up -d
+
+services:
+  changedetection:
+    environment:
+      PLAYWRIGHT_DRIVER_URL: ws://browser-sockpuppet-chrome:3000
+      PLAYWRIGHT_BYPASS_CSP: "false"
+    depends_on:
+      - browser-sockpuppet-chrome

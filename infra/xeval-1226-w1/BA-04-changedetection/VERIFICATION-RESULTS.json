@@ -1,0 +1,70 @@
+{
+  "probes": [
+    {
+      "donor": "IKI",
+      "url": "https://www.international-climate-initiative.com/en/find-funding/",
+      "css_filter": "#article.c-article",
+      "fetch_backend": "html_requests",
+      "http_status": 200,
+      "final_url": "https://www.international-climate-initiative.com/en/find-funding/",
+      "extracted_chars": 5390,
+      "extracted_sample": "Find funding At a glance: Funding instruments and open calls Funding philosophy The International Climate Initiative (IKI) uses finely tuned funding instruments for its projects. Competitive selection procedures IKI Large Grants, IKI Medium Grants, IKI Small Grants) are the centr",
+      "js_rendered_hint": false,
+      "ok": true,
+      "notes": "Funding Information landing page; scopes main article (excludes site chrome)."
+    },
+    {
+      "donor": "GIZ",
+      "url": "https://www.giz.de/en/partner/contractor/tenders",
+      "css_filter": "#main-content",
+      "fetch_backend": "html_requests",
+      "http_status": 200,
+      "final_url": "https://www.giz.de/en/partner/contractor/tenders",
+      "extracted_chars": 1474,
+      "extracted_sample": "Current tenders and contract awards We publish tenders for contracts for services and construction work as well as contracts for supplies (materials and equipment) in Germany in accordance with German and European procurement law on the following digital platforms: GIZ\u2019s e-procur",
+      "js_rendered_hint": false,
+      "ok": true,
+      "notes": "English tenders landing; lists links to ausschreibungen.giz.de and TED. Live tender tables are on the linked e-procurement site."
+    },
+    {
+      "donor": "GGGI",
+      "url": "https://www.gggi.org/procurement/",
+      "css_filter": "#procurement-section-2, #procurement-section-3",
+      "fetch_backend": "html_requests",
+      "http_status": 200,
+      "final_url": "https://gggi.org/procurement/",
+      "extracted_chars": 679,
+      "extracted_sample": "GGGI procures goods and services including minor construction works for projects carried out in each of its country offices and at HQ. In 2018, GGGI passed EU pillar assessment in several administrative pillars including procurement, and thus all the procurement activities are ca",
+      "js_rendered_hint": false,
+      "ok": true,
+      "notes": "Scopes procurement copy + Resources (Active/Awarded portal buttons). For live tender rows, add optional In-Tend watcher in runbook (Playwright)."
+    },
+    {
+      "donor": "EIT Climate-KIC",
+      "url": "https://www.climate-kic.org/get-involved/open-calls/",
+      "css_filter": "main#main > section",
+      "fetch_backend": "html_requests",
+      "http_status": 200,
+      "final_url": "https://www.climate-kic.org/get-involved/open-calls/",
+      "extracted_chars": 11368,
+      "extracted_sample": "Open Calls (5) Become a DesirMED Climate Ambassador! Deadline 2026-12-31 00:00: CET Read More Bioeconomy GIANTS Open Call II \u2013 Scale Up & Pilot Deadline 2026-12-31 00:00: CET Read More EIT Higher Education Initiative (EIT HEI) 2026 Deadline 2027-01-13 17:00: CET Read More EIT Com",
+      "js_rendered_hint": false,
+      "ok": true,
+      "notes": "Do not use legacy /opportunities/ slug (301 to an old press release). Open calls listing with deadlines."
+    },
+    {
+      "donor": "EU Funding & Tenders",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-search?programmePeriod=2021%20-%202027&order=DESC&pageNumber=1&pageSize=50&sortBy=startDate&isExactMatch=true&status=31094501,31094502,31094503&frameworkProgramme=43108390,31045243",
+      "css_filter": "app-root, eui-table, .euiBasicTable",
+      "fetch_backend": "html_webdriver",
+      "http_status": 200,
+      "final_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-search?programmePeriod=2021%20-%202027&order=DESC&pageNumber=1&pageSize=50&sortBy=startDate&isExactMatch=true&status=31094501,31094502,31094503&frameworkProgramme=43108390,31045243",
+      "extracted_chars": 0,
+      "extracted_sample": "",
+      "js_rendered_hint": true,
+      "ok": true,
+      "notes": "Angular SPA; HTTP fetch returns empty app shell \u2014 enable docker compose profile `playwright` before first useful check."
+    }
+  ],
+  "all_http_ok": true
+}

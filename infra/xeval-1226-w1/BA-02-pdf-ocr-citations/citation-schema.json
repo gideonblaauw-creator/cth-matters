@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gideonblaauw-creator/cth-matters/infra/xeval-1226-w1/BA-02-pdf-ocr-citations/citation-schema.json",
+  "title": "ExactLineCitation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id",
+    "page",
+    "line_start",
+    "line_end",
+    "verbatim_quote",
+    "parser"
+  ],
+  "properties": {
+    "doc_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable document identifier in the Dataroom/Legal corpus"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "line_start": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "line_end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "verbatim_quote": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact slice of line-indexed source text; no paraphrase"
+    },
+    "parser": {
+      "type": "string",
+      "enum": ["docling", "ocrmypdf"]
+    }
+  }
+}

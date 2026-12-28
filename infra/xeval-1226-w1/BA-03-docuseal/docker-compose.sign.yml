@@ -1,0 +1,53 @@
+# BA-03 — DocuSeal production compose for sign.cleantechhub.net
+# Deploy target on opencode-vps: /opt/docuseal/docker-compose.yml
+# UPGRADE IN PLACE: replaces the existing docuseal-pilot stack (127.0.0.1:3095).
+# Do not run a second DocuSeal container while load is elevated or before HITL cutover.
+#
+# Image: Docker Hub publishes docuseal/docuseal (upstream github.com/docusealco/docuseal).
+name: docuseal
+
+services:
+  app:
+    image: docuseal/docuseal:3.4.4
+    container_name: docuseal-pilot
+    restart: unless-stopped
+    mem_limit: 1536m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3095:3000"
+    volumes:
+      # Preferred production path (see CUTOVER-RUNBOOK-HITL.md for migration from /opt/docuseal/docuseal).
+      - ${DOCUSEAL_DATA_DIR:-/mnt/data/docuseal}:/data/docuseal
+    env_file:
+      - .env
+    environment:
+      HOST: ${HOST:-sign.cleantechhub.net}
+      FORCE_SSL: "true"
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/up >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  postgres:
+    image: postgres:18.7-alpine
+    container_name: docuseal-postgres
+    restart: unless-stopped
+    mem_limit: 512m
+    volumes:
+      # Match upstream DocuSeal layout; existing pilot may use /opt/docuseal/pg_data — see runbook.
+      - ${POSTGRES_DATA_DIR:-/mnt/data/docuseal-pg}:/var/lib/postgresql/18/docker
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-docuseal}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-docuseal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

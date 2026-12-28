@@ -1,0 +1,3 @@
+start_cot,end_cot,product,model,desk,routine,task_id
+2026-12-10T08:00:00,2026-12-10T09:30:00,grok-bot,grok-bot-default,infra,,task-example-001
+2026-12-10T08:15:00,2026-12-10T08:45:00,cursor,composer-2.5,datalab,routine-review,
